@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 7 Assignment Hub</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 20px;
+        background-color: #f4f6f9;
+        color: #333;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .hub-container {
+        background: #fff;
+        padding: 40px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      h1 {
+        color: #222;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+      p {
+        color: #666;
+        margin-bottom: 30px;
+      }
+      .links-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center; /* center buttons horizontally */
+        width: 100%;
+      }
+      .links-list a {
+        display: inline-block;
+        padding: 15px 28px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        transition:
+          background 0.2s ease,
+          transform 0.1s ease;
+        width: auto;
+        min-width: 220px; /* keep a comfortable tappable size */
+        max-width: 360px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .links-list a:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+      }
+      /* Responsive breakpoints */
+      @media (max-width: 600px) {
+        body {
+          padding: 12px;
+        }
+        .hub-container {
+          padding: 20px 14px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .links-list {
+          gap: 10px;
+        }
+        .links-list a {
+          padding: 12px 18px;
+          font-size: 15px;
+          width: 100%;
+          min-width: 0;
+          max-width: 420px;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 1024px) {
+        body {
+          margin: 40px auto;
+          max-width: 700px;
+        }
+        .hub-container {
+          padding: 32px 26px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hub-container">
+      <h1>Week 7: DOM & Events</h1>
+      <p>Select a task below to view the interactive implementation.</p>
+
+      <nav>
+        <ul class="links-list">
+          <li><a href="task1.html">Task 1: DOM Explorer</a></li>
+          <li><a href="task2.html">Task 2: Interactive To-Do List</a></li>
+          <li><a href="task3.html">Task 3: Event Propagation Demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 3: Event Propagation Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+      .container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      /* Nested layouts to display bubbling layers */
+      .box-outer {
+        background-color: #f1f3f5;
+        padding: 30px;
+        border: 2px solid #ced4da;
+        margin-top: 15px;
+      }
+      .box-middle {
+        background-color: #e9ecef;
+        padding: 30px;
+        border: 2px solid #adb5bd;
+      }
+      .box-inner {
+        background-color: #dee2e6;
+        padding: 30px;
+        border: 2px solid #6c757d;
+        text-align: center;
+      }
+      button {
+        margin: 5px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      #btn-normal {
+        background-color: #007bff;
+        color: white;
+      }
+      #btn-stop {
+        background-color: #dc3545;
+        color: white;
+      }
+      .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #007bff;
+        text-decoration: none;
+      }
+      /* Responsive rules */
+      @media (max-width: 600px) {
+        body {
+          margin: 16px auto;
+          padding: 12px;
+          max-width: 100%;
+        }
+        .container {
+          padding: 16px;
+        }
+        .box-outer,
+        .box-middle,
+        .box-inner {
+          padding: 16px;
+        }
+        button {
+          padding: 10px 12px;
+          width: 100%;
+          box-sizing: border-box;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 1024px) {
+        body {
+          margin: 28px auto;
+          max-width: 760px;
+        }
+        .container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Event Propagation Demo</h2>
+      <p>
+        Open your console (F12) to compare how these two buttons pass clicks
+        upward.
+      </p>
+      <!-- Nested structural containers -->
+      <div id="outer" class="box-outer">
+        Outer Box
+        <div id="middle" class="box-middle">
+          Middle Box
+          <div id="inner" class="box-inner">
+            Inner Box
+            <br /><br />
+            <button id="btn-normal">Normal Button (Bubbles)</button>
+            <button id="btn-stop">Stop Propagation Button</button>
+          </div>
+        </div>
+      </div>
+
+      <br />
+      <a href="landing.html" class="back-link">← Back to Directory</a>
+    </div>
+
+    <script>
+      // Select elements for tracking listeners
+      const outer = document.getElementById("outer");
+      const middle = document.getElementById("middle");
+      const inner = document.getElementById("inner");
+      const normalBtn = document.getElementById("btn-normal");
+      const stopBtn = document.getElementById("btn-stop");
+
+      // Attach listeners across all levels to monitor event bubbling paths
+      outer.addEventListener("click", () => {
+        console.log("Bubbling Event: [OUTER] container registered click.");
+      });
+
+      middle.addEventListener("click", () => {
+        console.log("Bubbling Event: [MIDDLE] container registered click.");
+      });
+
+      inner.addEventListener("click", () => {
+        console.log("Bubbling Event: [INNER] container registered click.");
+      });
+
+      normalBtn.addEventListener("click", () => {
+        console.log(
+          "Target Event: [NORMAL BUTTON] clicked. Bubbling will proceed upwards.",
+        );
+      });
+
+      /*  EXPLANATION OF HOW stopPropagation() ALTERS BEHAVIOR:
+           
+           Normally, when an event triggers on an element, the browser bubbles the event 
+           straight up through its ancestor parents (Target -> Inner -> Middle -> Outer -> Document).
+           
+           Invoking `e.stopPropagation()` cuts this journey short immediately. 
+           It signals to the browser engine that the event has been handled and shouldn't 
+           propagate any higher up the DOM tree hierarchy. Because of this interception, 
+           none of the parent listeners (inner, middle, or outer wrappers) will ever 
+           fire when this specific button is targeted.*/
+      stopBtn.addEventListener("click", (e) => {
+        e.stopPropagation(); // Block upward bubbling execution paths
+        console.log(
+          "Target Event: [STOP PROPAGATION BUTTON] clicked. e.stopPropagation() called. Bubbling halted.",
+        );
+      });
+    </script>
+  </body>
+</html>

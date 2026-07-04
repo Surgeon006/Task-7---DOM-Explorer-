@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 1: DOM Explorer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+      .container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .new-p {
+        color: #28a745;
+        margin-top: 10px;
+      }
+      .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #007bff;
+        text-decoration: none;
+      }
+      /* Responsive rules */
+      @media (max-width: 600px) {
+        body {
+          margin: 20px auto;
+          padding: 12px;
+          max-width: 100%;
+        }
+        .container {
+          padding: 18px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        button {
+          padding: 10px 12px;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 1024px) {
+        body {
+          margin: 30px auto;
+          max-width: 720px;
+        }
+        .container {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Target elements required by the assignment -->
+      <h1 id="explorer-heading">Original Heading</h1>
+      <p class="explorer-p">This is the first sample paragraph.</p>
+      <p class="explorer-p">This is the second sample paragraph.</p>
+      <button id="btn-add-p">Add Paragraph</button>
+
+      <!-- Container where new paragraphs will be injected -->
+      <div id="p-container"></div>
+
+      <br />
+      <a href="landing.html" class="back-link">← Back to Directory</a>
+    </div>
+
+    <script>
+      // a. Select each element and log them to the console
+      const heading = document.getElementById("explorer-heading");
+      const paragraphs = document.querySelectorAll(".explorer-p");
+      const addParaBtn = document.getElementById("btn-add-p");
+      const pContainer = document.getElementById("p-container");
+
+      console.log("--- Task 1 Element Selection Logs ---");
+      console.log("Heading Element:", heading);
+      console.log("Paragraphs NodeList:", paragraphs);
+      console.log("Add Button Element:", addParaBtn);
+
+      // b. Change the heading text when the page loads
+      document.addEventListener("DOMContentLoaded", () => {
+        heading.textContent =
+          "DOM Explorer: Heading Successfully Updated on Load!";
+      });
+
+      // c. Add a new paragraph to the page when the button is clicked
+      addParaBtn.addEventListener("click", () => {
+        const newP = document.createElement("p");
+        newP.className = "new-p";
+        newP.textContent = `Dynamically generated paragraph spawned at ${new Date().toLocaleTimeString()}`;
+        pContainer.appendChild(newP);
+      });
+    </script>
+  </body>
+</html>

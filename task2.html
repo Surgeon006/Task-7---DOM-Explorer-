@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2: Interactive To-Do List</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+      .container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .todo-controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .todo-controls input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: #f4f6f8;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      /* CSS class to visually mark task as completed */
+      .completed {
+        text-decoration: line-through;
+        color: #888;
+        background: #e8ebe0;
+      }
+      .btn-delete {
+        background-color: #dc3545;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      .btn-delete:hover {
+        background-color: #bd2130;
+      }
+      .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #007bff;
+        text-decoration: none;
+      }
+      /* Responsive rules */
+      @media (max-width: 600px) {
+        body {
+          margin: 18px auto;
+          padding: 12px;
+          max-width: 100%;
+        }
+        .container {
+          padding: 16px;
+        }
+        .todo-controls {
+          flex-direction: column;
+        }
+        .todo-controls input {
+          width: 100%;
+        }
+        button {
+          width: 100%;
+        }
+        li {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 1024px) {
+        body {
+          margin: 30px auto;
+          max-width: 720px;
+        }
+        .container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Interactive To-Do List</h2>
+
+      <div class="todo-controls">
+        <input type="text" id="todo-input" placeholder="Enter a new task..." />
+        <button id="btn-add-todo">Add Task</button>
+      </div>
+
+      <!-- Dynamic task tracker (Bonus Challenge Requirement) -->
+      <p>Total Tasks: <span id="task-counter">0</span></p>
+
+      <ul id="todo-list"></ul>
+
+      <br />
+      <a href="landing.html" class="back-link">← Back to Directory</a>
+    </div>
+
+    <script>
+      // State Array for the Bonus Challenge
+      let todoTasks = [];
+
+      // Selecting DOM elements
+      const todoInput = document.getElementById("todo-input");
+      const addTodoBtn = document.getElementById("btn-add-todo");
+      const todoList = document.getElementById("todo-list");
+      const taskCounter = document.getElementById("task-counter");
+
+      // Function to update the dynamic UI task count
+      function updateCounter() {
+        taskCounter.textContent = todoTasks.length;
+      }
+
+      // Logic for creating and inserting tasks
+      function addTask() {
+        const taskText = todoInput.value.trim();
+        if (taskText === "") return; // Avoid adding empty entries
+
+        const taskId = Date.now(); // Unique ID to map element to array item
+
+        // Push task object into the state tracking array
+        todoTasks.push({ id: taskId, text: taskText, isCompleted: false });
+
+        // Create list item elements
+        const li = document.createElement("li");
+        const textSpan = document.createElement("span");
+        textSpan.textContent = taskText;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "btn-delete";
+
+        // Clicking on a task toggles the completed CSS class
+        li.addEventListener("click", (e) => {
+          // Ignore click if the user explicitly clicked the delete button
+          if (e.target === deleteBtn) return;
+
+          li.classList.toggle("completed");
+
+          // Keep array state synchronized with the DOM class status
+          const currentTask = todoTasks.find((t) => t.id === taskId);
+          if (currentTask)
+            currentTask.isCompleted = li.classList.contains("completed");
+        });
+
+        // Clicking the delete button removes the item from the array and the page
+        deleteBtn.addEventListener("click", () => {
+          todoTasks = todoTasks.filter((t) => t.id !== taskId); // Remove from array
+          li.remove(); // Remove from UI layout
+          updateCounter();
+        });
+
+        // Assemble list row and render to the DOM
+        li.appendChild(textSpan);
+        li.appendChild(deleteBtn);
+        todoList.appendChild(li);
+
+        // UI Clean up
+        todoInput.value = "";
+        updateCounter();
+      }
+
+      // Event listeners for addition (click and Enter key)
+      addTodoBtn.addEventListener("click", addTask);
+      todoInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") addTask();
+      });
+    </script>
+  </body>
+</html>
